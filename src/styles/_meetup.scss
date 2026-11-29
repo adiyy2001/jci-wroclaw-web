@@ -1,0 +1,94 @@
+.meetup {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  overflow: hidden;
+  background: var(--c-navy);
+  color: var(--c-white);
+  text-decoration: none;
+  transition: background-color .35s var(--ease);
+}
+
+.meetup__ripple {
+  position: absolute;
+  top: -9.494cqi;
+  left: 21.519cqi;
+  z-index: -1;
+  width: 124.051cqi;
+  height: auto;
+  max-width: none;
+  transform: scaleX(-1);
+  transform-origin: 50% 50%;
+  transition: transform .6s var(--ease);
+  pointer-events: none;
+}
+
+.meetup::before {
+  content: "";
+  grid-area: 1 / 1;
+  padding-bottom: calc(355 / 316 * 100%);
+  pointer-events: none;
+}
+
+.meetup__inner {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 10.127cqi, 32px);
+}
+
+.meetup__label,
+.meetup__details {
+  font-size: clamp(13px, 5.063cqi, 16px);
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+
+.meetup__label { letter-spacing: -.01em; }
+
+.meetup__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 7.595cqi, 24px);
+}
+
+.meetup__head {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 5.063cqi, 16px);
+  font-weight: 600;
+}
+
+.meetup__title {
+  font-size: clamp(13px, 5.063cqi, 16px);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.meetup__date {
+  font-size: clamp(44px, 30.38cqi, 96px);
+  line-height: .9;
+  letter-spacing: -.07em;
+  white-space: nowrap;
+}
+
+.meetup__arrow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transform: translate(12px, 12px);
+  transition: opacity .25s var(--ease), transform .35s var(--ease);
+}
+
+@media (hover: hover) {
+  .meetup:hover { background: color-mix(in srgb, var(--c-navy) 82%, var(--c-blue)); }
+  .meetup:hover .meetup__ripple { transform: scaleX(-1) scale(1.06); }
+  .meetup:hover .meetup__arrow { opacity: 1; transform: none; }
+}
+
+.meetup:focus-visible .meetup__arrow { opacity: 1; transform: none; }
+.meetup:active { background: color-mix(in srgb, var(--c-navy) 82%, var(--c-blue)); }

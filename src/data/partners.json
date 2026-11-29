@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Odra Capital",
+    "logo": "partnerzy/przyklad-odra.svg",
+    "url": ""
+  },
+  {
+    "name": "Kolektyw",
+    "logo": "partnerzy/przyklad-kolektyw.svg",
+    "url": ""
+  },
+  {
+    "name": "Nova Legal",
+    "logo": "partnerzy/przyklad-nova.svg",
+    "url": ""
+  },
+  {
+    "name": "Mosty Software",
+    "logo": "partnerzy/przyklad-mosty.svg",
+    "url": ""
+  },
+  {
+    "name": "Hala Coworking",
+    "logo": "partnerzy/przyklad-hala.svg",
+    "url": ""
+  },
+  {
+    "name": "Tumski Doradztwo",
+    "logo": "partnerzy/przyklad-tumski.svg",
+    "url": ""
+  }
+]

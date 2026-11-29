@@ -1,0 +1,12 @@
+{% extends "layouts/base.njk" %}
+{% block main %}
+<section class="section section--light" aria-labelledby="policy-title">
+  <div class="section__inner article__inner">
+    <div class="prose">
+      <h1 id="policy-title">Polityka prywatności</h1>
+      <p>Administratorem danych osobowych jest {{ site.legalName }}{% if site.krs %}, KRS {{ site.krs }}{% endif %}{% if site.nip %}, NIP {{ site.nip }}{% endif %}. Kontakt: <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+      <p>Pełna treść polityki prywatności, w&nbsp;tym zasady newslettera i&nbsp;formularza kontaktowego, zostanie uzupełniona przed publikacją strony.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

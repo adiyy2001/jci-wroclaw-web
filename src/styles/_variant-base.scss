@@ -1,0 +1,2 @@
+:root { --section-y: clamp(64px, 6.667vw, 96px); }
+.section { padding-block: var(--section-y); }

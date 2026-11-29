@@ -1,0 +1,38 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+
+  min-height: min(calc(100vh - var(--nav-h)), calc(var(--hero-max-h) - var(--nav-h)));
+  min-height: min(calc(100svh - var(--nav-h)), calc(var(--hero-max-h) - var(--nav-h)));
+  overflow: clip;
+  background: var(--c-bg);
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--mosaic-w);
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "content mosaic"
+    "affil   mosaic";
+  column-gap: clamp(24px, 2.222vw, 32px);
+  row-gap: 48px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0 var(--pad) 27px;
+}
+
+.hero__ripple {
+  position: absolute;
+  top: calc(var(--mosaic-w) * 352 / 537 + 150px);
+  right: calc(var(--pad) + var(--mosaic-w));
+  width: calc(var(--mosaic-w) * 300 / 537);
+  height: auto;
+  max-width: none;
+  opacity: .7;
+  transform: scaleX(-1);
+  pointer-events: none;
+}

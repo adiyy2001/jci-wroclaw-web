@@ -1,0 +1,20 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/macros.njk" import postCard %}
+{% block main %}
+<section class="section section--light related blog-index" aria-labelledby="blog-title">
+  <div class="section__inner">
+    <a class="back-link" href="/#blog"><img src="/assets/icons/arrow-small.svg" width="12" height="12" alt=""> Strona główna</a>
+    <header class="section-header">
+      <div class="section-header__heading">
+        <h1 class="h2" id="blog-title">Blog JCI&nbsp;Wrocław</h1>
+      </div>
+      <p class="text-lead section-header__lead">Relacje ze spotkań, praktyczne porady i&nbsp;historie naszych projektów.</p>
+    </header>
+    <div class="related__grid">
+      {% for post in posts %}
+      {{ postCard(post, "card", 2, loop.first) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

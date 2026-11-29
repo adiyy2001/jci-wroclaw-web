@@ -1,0 +1,100 @@
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field__label {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--c-muted);
+}
+
+.input {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 0;
+  background: var(--c-tile);
+  color: var(--c-white);
+  font: 400 16px/1.5 var(--font);
+  letter-spacing: -.01em;
+  transition: border-color .2s var(--ease);
+  appearance: none;
+}
+
+textarea.input {
+  height: auto;
+  min-height: 152px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.input::placeholder { color: rgba(255, 255, 255, .4); }
+
+.input:hover { border-color: rgba(255, 255, 255, .28); }
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--c-blue);
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--c-muted);
+  cursor: pointer;
+}
+
+.check input {
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 0;
+  background: var(--c-tile);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+
+.check input::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-top: -3px;
+  border-bottom: 2px solid var(--c-bg);
+  border-left: 2px solid var(--c-bg);
+  transform: rotate(-45deg) scale(0);
+  transition: transform .15s var(--ease);
+}
+
+.check input:checked {
+  border-color: var(--c-blue);
+  background: var(--c-blue);
+}
+
+.check input:checked::after { transform: rotate(-45deg) scale(1); }
+
+.check a { color: var(--c-white); }
+
+.form__status {
+  min-height: 1.4em;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--c-white);
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

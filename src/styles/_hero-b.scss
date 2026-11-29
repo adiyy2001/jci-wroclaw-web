@@ -1,0 +1,183 @@
+.hero--b {
+  --hp: 1;
+  --inset: 16px;
+  display: block;
+  min-height: 0;
+}
+
+.hero-b__top {
+  display: flex;
+  flex-direction: column;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(40px, 5.556vw, 80px) var(--pad);
+}
+
+.hero-b__meta { display: flex; }
+
+.hero-b__title {
+  max-width: 840px;
+  margin-top: 16px;
+  font-size: clamp(38px, 5.556vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+.hero-b__line { display: block; }
+
+.hero-b__aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-top: 40px;
+}
+
+.hero-b__aside .hero__lead { max-width: 563px; }
+.hero-b__actions { margin-top: 0; }
+
+.hero-b__stage {
+  position: relative;
+  max-width: 1440px;
+  height: clamp(420px, 46.111vw, 664px);
+  margin-inline: auto;
+}
+
+.hero-b__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c-navy);
+  clip-path: inset(0 calc(var(--pad) * (1 - var(--hp))));
+}
+
+.hero-b__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 71, 137, .16);
+  mix-blend-mode: color;
+}
+
+.hero-b__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.hero-b__overlay {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "affil ."
+    ".     meetup"
+    "stats meetup";
+  height: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--inset) calc(var(--pad) + var(--inset));
+  pointer-events: none;
+}
+
+.hero-b__overlay > * { pointer-events: auto; }
+
+.hero-b__affil-tile {
+  grid-area: affil;
+  justify-self: start;
+  width: 356px;
+  margin-top: 1px;
+}
+
+.hero-b__stats {
+  grid-area: stats;
+  justify-self: start;
+  align-self: end;
+  display: flex;
+  margin: 0;
+  padding: clamp(16px, 1.667vw, 24px);
+  list-style: none;
+  background: var(--c-tile);
+}
+
+.hero-b__stat {
+  --fs-num: clamp(22px, 2.222vw, 32px);
+  --fs-label: clamp(13px, 1.111vw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-inline: clamp(16px, 1.667vw, 24px);
+  border-left: 1px solid rgba(255, 255, 255, .16);
+}
+
+.hero-b__stat:first-child { padding-left: 0; border-left: 0; }
+.hero-b__stat:last-child { padding-right: 0; }
+
+.hero-b__meetup {
+  grid-area: meetup;
+  align-self: end;
+  width: clamp(280px, 28.542vw, 411px);
+}
+
+.hero-b__meetup::before { display: none; }
+.hero-b__meetup .meetup__inner { justify-content: flex-start; gap: clamp(32px, 5.556vw, 80px); padding: 32px; }
+.hero-b__meetup .meetup__label,
+.hero-b__meetup .meetup__details,
+.hero-b__meetup .meetup__title { font-size: 16px; }
+.hero-b__meetup .meetup__date { font-size: clamp(64px, 6.667vw, 96px); }
+.hero-b__meetup .meetup__details br { display: none; }
+.hero-b__meetup [data-field="venue"]::before { content: " "; }
+
+.anim .hero-b__line { overflow: clip; overflow-clip-margin: .1em; padding-bottom: .04em; margin-bottom: -.04em; }
+
+.anim .hero-b__line > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1s cubic-bezier(.2, .8, .1, 1);
+}
+
+.anim .hero-b__line:nth-child(2) > span { transition-delay: .1s; }
+
+.anim .hero-b__meta,
+.anim .hero-b__aside,
+.anim .hero-b__overlay {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+
+.anim .hero-b__aside { transition-delay: .3s; }
+.anim .hero-b__overlay { transition-delay: .55s; }
+
+.anim .hero-b__photo {
+  transition: clip-path 1.1s cubic-bezier(.2, .8, .1, 1) .25s;
+}
+
+.anim .hero--b:not(.is-loaded) .hero-b__photo { clip-path: inset(100% var(--pad) 0); }
+
+.anim .hero--b.is-loaded .hero-b__line > span,
+.anim .hero--b.is-loaded .hero-b__meta,
+.anim .hero--b.is-loaded .hero-b__aside,
+.anim .hero--b.is-loaded .hero-b__overlay { opacity: 1; transform: none; }
+
+.anim .hero--b.is-settled .hero-b__photo { transition: none; }
+
+@media (max-width: 767.98px) {
+  .hero-b__affil-tile { display: none; }
+  .hero-b__stage { height: auto; }
+  .hero-b__photo { position: relative; aspect-ratio: 4 / 3; }
+  .hero-b__overlay {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px var(--pad) 0;
+  }
+  .hero-b__stats { justify-content: space-between; width: 100%; padding: 16px; }
+  .hero-b__stat { padding-inline: 12px; }
+  .hero-b__meetup { width: 100%; }
+  .hero-b__meetup .meetup__inner { gap: 32px; padding: 24px; }
+  .hero--b { padding-bottom: 24px; }
+}

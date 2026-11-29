@@ -1,0 +1,22 @@
+.contact-form__footer { margin-top: 16px; }
+
+@media (max-width: 767.98px) {
+
+  .hero-b__actions {
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .hero-b__actions .btn { justify-content: space-between; }
+  .hero-b__actions .btn--outline { justify-content: center; }
+
+  .hero-b__photo { aspect-ratio: 3 / 2; }
+  .hero-b__photo img { object-position: 50% 78%; }
+
+  .ev-past .past__media { aspect-ratio: 3 / 2; }
+  .ev-past .past__media > picture > img { object-position: 50% 75%; }
+
+  .post--row { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .post--row .post__media { aspect-ratio: 16 / 10; }
+  .post--row .date-tag { padding: 12px 16px 0 0; font-size: 14px; }
+}

@@ -1,0 +1,13 @@
+{
+  "upcoming": [
+    { "title": "JCI Wrocław Meetup #9", "start": "2026-11-19T19:00", "end": "2026-11-19T21:30", "venue": "Pod Aniołami", "address": "Wrocław", "url": "" },
+    { "title": "JCI Wrocław Meetup #10", "start": "2026-12-03T19:00", "end": "2026-12-03T21:30", "venue": "", "address": "Wrocław", "url": "" },
+    { "title": "JCI Wrocław Meetup #11", "start": "2026-12-17T19:00", "end": "2026-12-17T21:30", "venue": "", "address": "Wrocław", "url": "" },
+    { "title": "JCI Wrocław Meetup #12", "start": "2027-01-14T19:00", "end": "2027-01-14T21:30", "venue": "", "address": "Wrocław", "url": "" }
+  ],
+  "past": [
+    { "title": "JCI Wrocław Meetup #7", "date": "2026-10-22", "summary": "Wieczorne spotkanie członków i gości", "image": "event-past-1.jpg", "alt": "Uczestnicy meetupu JCI Wrocław przy wspólnym stole", "url": "" },
+    { "title": "JCI Wrocław Meetup #6", "date": "2026-10-08", "summary": "Rozmowy przy stole po części oficjalnej", "image": "event-past-2.jpg", "alt": "Członkowie JCI Wrocław przy stole po spotkaniu", "url": "" },
+    { "title": "Warsztat o agentach AI", "date": "2026-07-15", "summary": "Praktyczny warsztat dla członków i gości", "image": "event-past-3.jpg", "alt": "Uczestnicy warsztatu o agentach AI", "url": "" }
+  ]
+}

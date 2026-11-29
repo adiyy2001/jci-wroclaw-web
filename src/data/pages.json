@@ -1,0 +1,7 @@
+{
+  "index": { "url": "/", "title": "JCI Wrocław: grupa młodych liderów we Wrocławiu", "description": "Społeczność osób w wieku 18-40 lat, które prowadzą realne projekty, organizują wydarzenia i rozwijają się w działaniu. Przyjdź na najbliższe spotkanie JCI Wrocław.", "isHome": true },
+  "czlonkowie": { "url": "/czlonkowie/", "title": "Członkowie JCI Wrocław", "description": "Poznaj osoby, które prowadzą projekty JCI Wrocław, organizują spotkania i wprowadzają nowych członków." },
+  "blog": { "url": "/blog/", "title": "Blog JCI Wrocław: relacje, porady i projekty", "description": "Relacje ze spotkań JCI Wrocław, praktyczne porady o rozwoju i przywództwie oraz historie naszych projektów." },
+  "polityka-prywatnosci": { "url": "/polityka-prywatnosci/", "title": "Polityka prywatności JCI Wrocław", "description": "Zasady przetwarzania danych osobowych przez Stowarzyszenie JCI Wrocław.", "noindex": true },
+  "404": { "url": "/404.html", "title": "Nie ma takiej strony, JCI Wrocław", "description": "Ta strona nie istnieje albo zmieniła adres. Wróć na stronę główną JCI Wrocław.", "noindex": true, "sitemap": false }
+}

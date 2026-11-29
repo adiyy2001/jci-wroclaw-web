@@ -1,0 +1,473 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/macros.njk" import memberCard, postCard %}
+{% set next = events.upcoming[0] %}
+{% block main %}
+<section class="hero hero--b" aria-labelledby="hero-title">
+      <div class="hero-b__top">
+        <div class="hero-b__meta">
+                    <a class="join" {{ meetupLink(next) }}>
+            <span class="join__avatars" aria-hidden="true">
+              <img src="/assets/img/avatar-1.png" width="40" height="40" alt="">
+              <img src="/assets/img/avatar-2.png" width="40" height="40" alt="">
+              <img src="/assets/img/avatar-3.png" width="40" height="40" alt="">
+              <img src="/assets/img/avatar-4.png" width="40" height="40" alt="">
+              <span class="join__plus">
+                <img src="/assets/img/avatar-plus-bg.png" width="40" height="40" alt="">
+                <img class="join__plus-icon" src="/assets/icons/plus-avatar.svg" width="10" height="10" alt="">
+              </span>
+            </span>
+            <span class="join__text">Dołącz do grona młodych liderów i rozwijaj się z nami!</span>
+          </a>
+
+        </div>
+
+        <h1 class="hero-b__title" id="hero-title">
+          <span class="hero-b__line"><span>Grupa młodych liderów,</span></span>
+          <span class="hero-b__line"><span>z którymi zbudujesz coś większego</span></span>
+        </h1>
+
+        <div class="hero-b__aside">
+          <p class="hero__lead">Jesteśmy społecznością młodych osób, które uczą się prowadzić realne projekty, organizować wydarzenia i brać za nie odpowiedzialność.</p>
+          <div class="hero__actions hero-b__actions">
+            <a class="btn btn--primary" href="#wydarzenia">
+              <span class="btn__label">Przyjdź na spotkanie</span>
+              <span class="btn__icon" aria-hidden="true"><img src="/assets/icons/btn-arrow.svg" width="48" height="48" alt=""></span>
+            </a>
+            <a class="btn btn--outline" href="#o-jci"><span class="btn__label">Dowiedz się więcej</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-b__stage" id="o-jci">
+        <div class="hero-b__photo">
+          <img src="/assets/img/photo-group.jpg" sizes="(min-width: 1440px) 1440px, 100vw" width="1600" height="1200" alt="Członkowie JCI Wrocław przy wspólnym stole podczas spotkania" fetchpriority="high">
+        </div>
+
+        <div class="hero-b__overlay">
+                    <a class="affil hero-b__affil-tile" href="https://jci.cc" target="_blank" rel="noopener">
+            <span class="affil__tab" aria-hidden="true">
+              <span class="jci-mark">
+                <img class="jci-mark__letters" src="/assets/icons/jci-mark-letters.svg" width="23.8669" height="12.0745" alt="">
+                <img class="jci-mark__shield" src="/assets/icons/jci-mark-shield.svg" width="14.3976" height="18" alt="">
+              </span>
+              <img class="jci-mark__tm" src="/assets/icons/jci-mark-tm.svg" width="4.61195" height="2.68835" alt="">
+            </span>
+            <span class="affil__title">
+              Jesteśmy częścią Junior Chamber <span class="affil__title-end">International<img class="affil__arrow" src="/assets/icons/arrow-small.svg" width="12" height="12" alt="" aria-hidden="true"></span>
+            </span>
+            <span class="affil__text">Jesteśmy społecznością młodych osób, które uczą się prowadzić realne projekty.</span>
+          </a>
+
+          <ul class="hero-b__stats">
+            <li class="hero-b__stat">
+              <p class="stat__value"><span data-count="200000">200&nbsp;000</span> <img src="/assets/icons/plus-stat.svg" width="10" height="10" alt="+"></p>
+              <p class="stat__label">członków na świecie</p>
+            </li>
+            <li class="hero-b__stat">
+              <p class="stat__value"><span data-count="100">100</span> <img src="/assets/icons/plus-stat.svg" width="10" height="10" alt="+"></p>
+              <p class="stat__label">krajów</p>
+            </li>
+            <li class="hero-b__stat">
+              <p class="stat__value">1915</p>
+              <p class="stat__label">rok założenia JCI</p>
+            </li>
+          </ul>
+
+          {% if next %}
+          <a class="meetup hero-b__meetup" {{ meetupLink(next) }}>
+            <img class="meetup__ripple" src="/assets/icons/ripple-card.svg" width="392" height="866" alt="" aria-hidden="true">
+            <span class="meetup__inner">
+              <span class="meetup__label">Najbliższe spotkanie</span>
+              <span class="meetup__body">
+                <span class="meetup__head">
+                  <span class="meetup__title">{{ next.title }}</span>
+                  <time class="meetup__date" datetime="{{ next.start }}">{{ next.start | dayMonth }}</time>
+                </span>
+                <span class="meetup__details">
+                  <span>{{ next.start | eventWhen }}</span>{% if next.venue %}<br>
+                  <span>„{{ next.venue }}”</span>{% endif %}
+                </span>
+              </span>
+            </span>
+            <img class="meetup__arrow" src="/assets/icons/card-arrow.svg" width="56" height="56" alt="" aria-hidden="true">
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+            <section class="section areas areas--b" id="obszary-rozwoju" aria-labelledby="areas-title">
+      <div class="section__inner">
+        <div class="deck-stage">
+          <div class="deck-pin">
+            <header class="areas-b__head">
+            <h2 class="areas-b__title" id="areas-title" data-fill>Cztery obszary, w&nbsp;których rozwijasz się w&nbsp;działaniu</h2>
+            <div class="areas-b__after">
+              <span class="areas-b__marks" aria-hidden="true">
+                <svg class="areas-b__mark" style="--area-color: var(--c-white); --area-rot: 0deg" viewBox="0 0 100 100"><use href="#ripple-mark"></use></svg>
+                <svg class="areas-b__mark" style="--area-color: var(--c-teal); --area-rot: 90deg" viewBox="0 0 100 100"><use href="#ripple-mark"></use></svg>
+                <svg class="areas-b__mark" style="--area-color: var(--c-navy); --area-rot: -90deg" viewBox="0 0 100 100"><use href="#ripple-mark"></use></svg>
+                <svg class="areas-b__mark" style="--area-color: var(--c-blue); --area-rot: 180deg" viewBox="0 0 100 100"><use href="#ripple-mark"></use></svg>
+              </span>
+              <p class="text-lead areas-b__lead">Każdy projekt JCI mieści się w&nbsp;jednym z&nbsp;czterech obszarów. Sam wybierasz, od którego zaczniesz i&nbsp;ile odpowiedzialności weźmiesz na siebie.</p>
+            </div>
+            </header>
+
+                        <ol class="deck">
+              <li class="deck-card deck-card--international" style="--i: 0">
+                <article class="deck-card__inner">
+                  <div class="deck-card__text">
+                    <svg class="deck-card__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                    <h3 class="deck-card__title">Współpraca międzynarodowa</h3>
+                    <p class="deck-card__tagline">Sieć JCI w&nbsp;ponad 100 krajach, na wyciągnięcie ręki.</p>
+                    <ul class="deck-card__list">
+                    <li>Wymiany z&nbsp;oddziałami z&nbsp;zagranicy</li>
+                    <li>Konwencje krajowe, europejskie i&nbsp;światowe</li>
+                    <li>Wyjazdy i&nbsp;misje gospodarcze</li>
+                    <li>Kontakty z&nbsp;członkami JCI z&nbsp;całego świata</li>
+                    </ul>
+                  </div>
+                  <div class="deck-card__media">
+                    <img src="/assets/img/area-international.jpg" width="1440" height="960" alt="Wspólne zdjęcie uczestników JCI European Academy przed twierdzą" sizes="(min-width: 1024px) 34vw, (min-width: 768px) 45vw, 80vw" loading="lazy">
+                  </div>
+                  <svg class="deck-card__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                </article>
+              </li>
+              <li class="deck-card deck-card--personal" style="--i: 1">
+                <article class="deck-card__inner">
+                  <div class="deck-card__text">
+                    <svg class="deck-card__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                    <h3 class="deck-card__title">Rozwój osobisty</h3>
+                    <p class="deck-card__tagline">Prowadzisz projekty, wystąpienia i&nbsp;zespoły. Kompetencje rosną w&nbsp;działaniu.</p>
+                    <ul class="deck-card__list">
+                    <li>Szkolenia z&nbsp;wystąpień, sprzedaży i&nbsp;przywództwa</li>
+                    <li>Spotkania mentoringowe</li>
+                    <li>Akademie i&nbsp;szkolenia JCI</li>
+                    <li>Własny projekt od pomysłu do realizacji</li>
+                    </ul>
+                  </div>
+                  <div class="deck-card__media">
+                    <img src="/assets/img/area-personal.jpg" width="1440" height="960" alt="Wystąpienie na scenie z&nbsp;członkami JCI Wrocław w&nbsp;tle" sizes="(min-width: 1024px) 34vw, (min-width: 768px) 45vw, 80vw" loading="lazy">
+                  </div>
+                  <svg class="deck-card__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                </article>
+              </li>
+              <li class="deck-card deck-card--community" style="--i: 2">
+                <article class="deck-card__inner">
+                  <div class="deck-card__text">
+                    <svg class="deck-card__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                    <h3 class="deck-card__title">Społeczność lokalna</h3>
+                    <p class="deck-card__tagline">Realny wpływ na Wrocław i&nbsp;ludzi wokół Ciebie.</p>
+                    <ul class="deck-card__list">
+                    <li>Projekty charytatywne</li>
+                    <li>Współpraca z&nbsp;fundacjami</li>
+                    <li>Akcje dla mieszkańców</li>
+                    <li>Projekty edukacyjne dla młodzieży</li>
+                    </ul>
+                  </div>
+                  <div class="deck-card__media">
+                    <img src="/assets/img/area-community.jpg" width="1440" height="873" alt="Wspólne zdjęcie uczestników gali charytatywnej JCI Wrocław" sizes="(min-width: 1024px) 34vw, (min-width: 768px) 45vw, 80vw" loading="lazy">
+                  </div>
+                  <svg class="deck-card__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                </article>
+              </li>
+              <li class="deck-card deck-card--business" style="--i: 3">
+                <article class="deck-card__inner">
+                  <div class="deck-card__text">
+                    <svg class="deck-card__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                    <h3 class="deck-card__title">Biznes i&nbsp;przedsiębiorczość</h3>
+                    <p class="deck-card__tagline">Kontakty i&nbsp;wiedza, które przekładają się na Twój biznes.</p>
+                    <ul class="deck-card__list">
+                    <li>Kolacje networkingowe</li>
+                    <li>Spotkania z&nbsp;przedsiębiorcami</li>
+                    <li>Wizyty w&nbsp;firmach</li>
+                    <li>Warsztaty z&nbsp;praktykami biznesu</li>
+                    </ul>
+                  </div>
+                  <div class="deck-card__media">
+                    <img src="/assets/img/area-business.jpg" width="720" height="540" alt="Uczestnicy warsztatu JCI Wrocław o&nbsp;agentach AI" sizes="(min-width: 1024px) 34vw, (min-width: 768px) 45vw, 80vw" loading="lazy">
+                  </div>
+                  <svg class="deck-card__mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#ripple-mark"></use></svg>
+                </article>
+              </li>
+            </ol>
+          </div>
+        </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+        <section class="section events events--b" id="wydarzenia" aria-labelledby="events-title">
+      <div class="section__inner">
+        <header class="section-header ev-head">
+          <div class="section-header__heading">
+            <h2 id="events-title">Przyjdź na najbliższe spotkanie</h2>
+          </div>
+          <p class="text-lead section-header__lead">Najłatwiej poznać nas na żywo. Przyjdź, porozmawiaj z&nbsp;ludźmi i&nbsp;zobacz, nad czym pracujemy.</p>
+        </header>
+
+        <div class="ev-grid">
+          {% set next = events.upcoming[0] %}
+          {% if next %}
+          <div class="ev-slot">
+            <a class="ev-card" {{ meetupLink(next) }}>
+              <img class="ev-card__ripple" src="/assets/icons/ripple-card.svg" width="392" height="866" alt="" aria-hidden="true">
+              <span class="ev-card__info">
+                <span class="ev-card__label">Najbliższe spotkanie</span>
+                <span class="ev-card__title">{{ next.title }}</span>
+                <span class="ev-card__meta"><span>{{ next.start | eventWhen }}</span>{% if next.venue %}<br><span>{{ next.venue }}</span>{% endif %}</span>
+                <span class="ev-card__cta">Zapisz się <img src="/assets/icons/arrow-small.svg" width="12" height="12" alt="" aria-hidden="true"></span>
+              </span>
+              <time class="ev-card__date" datetime="{{ next.start }}">{{ next.start | dayMonth }}</time>
+            </a>
+          </div>
+          {% endif %}
+
+          {% if events.upcoming.length > 1 %}
+          <div class="ev-next">
+            <p class="ev-next__label">Kolejne terminy</p>
+            <ol class="ev-next__list">
+              {% for event in events.upcoming.slice(1) %}
+              {% set tag = "a" if event.url else "article" %}
+              <li><{{ tag }} class="ev-date"{% if event.url %} href="{{ event.url }}" target="_blank" rel="noopener"{% endif %}><time class="ev-date__day" datetime="{{ event.start }}">{{ event.start | dayMonth }}</time><span class="ev-date__text"><h3 class="h5">{{ event.title }}</h3><span class="text-sm">{{ event.start | eventWhen }}</span></span><img class="ev-date__arrow" src="/assets/icons/arrow-small.svg" width="12" height="12" alt="" aria-hidden="true"></{{ tag }}></li>
+              {% endfor %}
+            </ol>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if events.past.length %}
+        <div class="ev-past">
+          <h3 class="h3">Tak wyglądały ostatnie spotkania</h3>
+          <ul class="past-grid">
+            {% for event in events.past %}
+            {% set tag = "a" if event.url else "div" %}
+            <li>
+              <{{ tag }} class="past"{% if event.url %} href="{{ event.url }}" target="_blank" rel="noopener"{% endif %}>
+                <span class="past__media">
+                  <img src="/assets/img/{{ event.image }}" alt="{{ event.alt }}" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw" loading="lazy">
+                  <time class="date-tag" datetime="{{ event.date }}">{{ event.date | dateFull }} <img src="/assets/icons/arrow-small.svg" width="12" height="12" alt=""></time>
+                </span>
+                <span class="h6 past__title">{{ event.title | nbsp | safe }}</span>
+                <span class="text-sm">{{ event.summary | nbsp | safe }}</span>
+              </{{ tag }}>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+        <section class="section join-process" data-stack id="dolacz" aria-labelledby="join-title">
+
+      <div class="section__inner join-process__inner">
+        <div class="join-process__intro">
+          <h2 id="join-title">Jak zostać członkiem JCI&nbsp;Wrocław</h2>
+          <p class="text-lead join-process__lead">JCI zrzesza osoby w&nbsp;wieku 18-40 lat. Jeśli mieścisz się w&nbsp;tym przedziale, zaczynasz od jednego spotkania, a&nbsp;resztę przechodzisz we własnym tempie.</p>
+          <div class="join-process__actions">
+            <a class="btn btn--primary" href="#wydarzenia">
+              <span class="btn__label">Przyjdź na spotkanie</span>
+              <span class="btn__icon" aria-hidden="true"><img src="/assets/icons/btn-arrow.svg" width="48" height="48" alt=""></span>
+            </a>
+            <a class="btn btn--outline" href="#kontakt"><span class="btn__label">Napisz do nas</span></a>
+          </div>
+                    <svg class="ripple-bg" viewBox="0 0 624 624" fill="none" stroke-width="24" aria-hidden="true">
+            <circle cx="312" cy="312" r="48" pathLength="400" stroke="#0097d7" stroke-dasharray="68.17 31.83" style="--base:0deg;--k:1"/>
+            <circle cx="312" cy="312" r="96" pathLength="400" stroke="#57bcbc" stroke-dasharray="84.08 15.92" style="--base:15deg;--k:-0.8"/>
+            <circle cx="312" cy="312" r="144" pathLength="400" stroke="#1f4789" stroke-dasharray="89.39 10.61" style="--base:30deg;--k:0.6"/>
+            <circle cx="312" cy="312" r="192" pathLength="400" stroke="#0097d7" stroke-dasharray="92.04 7.96" style="--base:45deg;--k:-0.45"/>
+            <circle cx="312" cy="312" r="240" pathLength="400" stroke="#57bcbc" stroke-dasharray="93.63 6.37" style="--base:60deg;--k:0.35"/>
+            <circle cx="312" cy="312" r="288" pathLength="400" stroke="#1f4789" stroke-dasharray="94.69 5.31" style="--base:75deg;--k:-0.25"/>
+          </svg>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <div class="step__text">
+              <h3 class="h5">Przyjdź na spotkanie</h3>
+              <p>Zacznij od otwartego meetupu. Poznasz ludzi, zobaczysz, jak pracujemy, i&nbsp;zadasz wszystkie pytania.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <div class="step__text">
+              <h3 class="h5">Powiedz nam o&nbsp;sobie</h3>
+              <p>Wypełnij krótkie zgłoszenie albo porozmawiaj z&nbsp;kimś z&nbsp;zarządu. Chcemy wiedzieć, co Cię interesuje i&nbsp;czego szukasz.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <div class="step__text">
+              <h3 class="h5">Dołącz do projektu</h3>
+              <p>Wybierz obszar i&nbsp;wejdź do zespołu, który już działa. Najlepiej poznasz JCI, robiąc coś konkretnego.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <div class="step__text">
+              <h3 class="h5">Zostań członkiem</h3>
+              <p>Gdy uznasz, że to miejsce dla Ciebie, składasz deklarację członkowską i&nbsp;zyskujesz dostęp do sieci JCI w&nbsp;Polsce i&nbsp;na świecie.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+        <section class="section section--light partners" id="partnerzy" aria-labelledby="partners-title">
+      <div class="section__inner">
+        <header class="section-header">
+          <div class="section-header__heading">
+            <h2 id="partners-title">Partnerzy, z&nbsp;którymi działamy</h2>
+          </div>
+          <p class="text-lead section-header__lead">Firmy i&nbsp;instytucje, które wspierają nasze projekty wiedzą, miejscem albo budżetem.</p>
+        </header>
+
+        <div class="partners__body">
+          <ul class="partners__logos">
+            {% for partner in partners %}
+            <li class="partner-logo">{% if partner.url %}<a href="{{ partner.url }}" target="_blank" rel="noopener">{% endif %}<img src="/assets/img/{{ partner.logo }}" width="200" height="60" alt="{{ partner.name }}" loading="lazy">{% if partner.url %}</a>{% endif %}</li>
+            {% endfor %}
+          </ul>
+
+          <article class="partner-cta on-dark">
+            <img class="partner-cta__ripple" src="/assets/icons/ripple-card.svg" width="392" height="866" alt="" aria-hidden="true">
+            <h3 class="h3">Zostań partnerem JCI&nbsp;Wrocław</h3>
+            <div class="partner-cta__body">
+              <p>Wesprzyj projekty młodych liderów we Wrocławiu i&nbsp;pokaż swoją markę społeczności, która działa.</p>
+              <a class="btn btn--primary" href="#kontakt">
+                <span class="btn__label">Porozmawiajmy o&nbsp;partnerstwie</span>
+                <span class="btn__icon" aria-hidden="true"><img src="/assets/icons/btn-arrow.svg" width="48" height="48" alt=""></span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+        <section class="section contact" data-stack id="kontakt" aria-labelledby="contact-title">
+      <div class="section__inner contact__inner">
+        <div class="contact__aside">
+          <div class="contact__intro">
+            <h2 id="contact-title">Napisz do nas</h2>
+            <p class="text-lead">Masz pytanie o&nbsp;członkostwo, partnerstwo albo wspólny projekt? Odpowiadamy na każdą wiadomość.</p>
+          </div>
+
+          <aside class="support" id="wesprzyj" aria-labelledby="support-title">
+            <h3 class="h4" id="support-title">Wesprzyj nas</h3>
+            <p>Darowizna idzie na projekty dla Wrocławia i&nbsp;rozwój członków. Kliknij w&nbsp;dane, żeby je skopiować.</p>
+            <ul class="support__rows">
+              {% set rows = [["Odbiorca", site.donation.recipient, site.donation.recipient], ["Numer konta", site.donation.account, site.donation.account | iban], ["Tytuł przelewu", site.donation.title, site.donation.title]] %}
+              {% for row in rows %}
+              <li>
+                <button class="copy-row" type="button" data-copy="{{ row[1] }}" data-label="{{ row[0] }}">
+                  <span class="text-sm copy-row__label">{{ row[0] }}</span>
+                  <span class="copy-row__value">{{ row[2] }}</span>
+                  <span class="copy-row__icon" aria-hidden="true">
+                    <svg class="icon-copy" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 5.5v-3h-8v8h3"/></svg>
+                    <svg class="icon-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5 6.5 12 13 5"/></svg>
+                  </span>
+                </button>
+              </li>
+              {% endfor %}
+            </ul>
+            <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+          </aside>
+        </div>
+
+                <form class="contact-form" data-form data-endpoint="/api/contact" novalidate aria-labelledby="form-title">
+          <label class="hp" aria-hidden="true">Strona <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="contact-form__head">
+            <h3 class="h4" id="form-title">Wypełnij formularz</h3>
+            <p>Odezwiemy się do Ciebie najszybciej, jak to możliwe.</p>
+          </div>
+          <div class="contact-form__row">
+            <label class="field">
+              <span class="field__label">Imię i&nbsp;nazwisko</span>
+              <input class="input" type="text" name="name" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span class="field__label">E-mail</span>
+              <input class="input" type="email" name="email" autocomplete="email" required>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Wiadomość</span>
+            <textarea class="input" name="message" rows="5" required></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="consent" required>
+            <span>Zgadzam się na kontakt w&nbsp;sprawie mojej wiadomości. <a href="/polityka-prywatnosci/">Polityka prywatności</a></span>
+          </label>
+          <div class="contact-form__footer">
+            <button class="btn btn--primary" type="submit">
+              <span class="btn__label">Wyślij wiadomość</span>
+              <span class="btn__icon" aria-hidden="true"><img src="/assets/icons/btn-arrow.svg" width="48" height="48" alt=""></span>
+            </button>
+            <p class="form__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+            <section class="section members members--b" id="czlonkowie" aria-labelledby="members-title">
+      <div class="mem-stage">
+        <div class="mem-pin section__inner">
+          <header class="section-header mem-head">
+            <div class="section-header__heading">
+              <h2 id="members-title">Ludzie, którzy tworzą JCI&nbsp;Wrocław</h2>
+            </div>
+            <p class="text-lead section-header__lead">Poznaj osoby, które prowadzą nasze projekty i&nbsp;dzielą się doświadczeniem z&nbsp;nowymi członkami.</p>
+          </header>
+
+        <div class="members__carousel" data-carousel>
+          <ul class="members__track" data-carousel-track tabindex="0" aria-label="Członkowie JCI Wrocław">
+            {% for member in members %}
+            <li class="member">{{ memberCard(member) }}</li>
+            {% endfor %}
+          </ul>
+
+          <div class="members__footer">
+            <a class="btn btn--outline" href="/czlonkowie/"><span class="btn__label">Poznaj wszystkich członków</span></a>
+            <div class="carousel-nav">
+              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Poprzedni członkowie">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5"/></svg>
+              </button>
+              <button class="carousel-btn" type="button" data-carousel-next aria-label="Następni członkowie">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+        <section class="section blog" id="blog" aria-labelledby="blog-title">
+      <div class="section__inner">
+        <header class="blog__header">
+          <h2 id="blog-title">Blog</h2>
+          <a class="btn btn--outline" href="/blog/"><span class="btn__label">Wszystkie wpisy</span></a>
+        </header>
+
+        <div class="blog__grid">
+          {% set lead = posts[0] %}
+          <a class="post post--lead" href="{{ lead.url }}">
+            <div class="post__media"><img src="/assets/img/{{ lead.image }}" alt="" sizes="(min-width: 1024px) 50vw, 92vw" loading="lazy"><time class="date-tag" datetime="{{ lead.date }}">{{ lead.date | dateFull }} <img src="/assets/icons/arrow-small.svg" width="12" height="12" alt=""></time></div>
+            <p class="text-sm post__meta">{{ lead.category }}</p>
+            <h3 class="h3 post__title">{{ lead.title | nbsp | safe }}</h3>
+            <p class="post__excerpt">{{ lead.description | nbsp | safe }}</p>
+          </a>
+
+          <ul class="blog__side">
+            {% for post in posts.slice(1, 4) %}
+            <li>{{ postCard(post, "row") }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+{% endblock %}

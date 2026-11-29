@@ -1,0 +1,179 @@
+.deck {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deck-card {
+  --card-bg: var(--c-tile);
+  --c-heading: var(--c-white);
+  --c-muted: rgba(255, 255, 255, .72);
+  --c-line: rgba(255, 255, 255, .14);
+  --mark: var(--c-blue);
+  --d: 0;
+}
+
+.deck-card--personal { --card-bg: var(--c-teal); --mark: var(--c-bg); }
+.deck-card--community { --card-bg: var(--c-navy); --mark: var(--c-teal); }
+.deck-card--business { --card-bg: var(--c-blue); --mark: var(--c-white); --dot: var(--c-bg); }
+
+.deck-card--personal,
+.deck-card--business {
+  --c-heading: var(--c-bg);
+  --c-muted: rgba(19, 15, 45, .8);
+  --c-line: rgba(19, 15, 45, .18);
+}
+
+.deck-card--business { --c-muted: rgba(19, 15, 45, .92); }
+
+.deck-card__inner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(24px, 3.333vw, 48px);
+  min-height: clamp(420px, 40vw, 576px);
+  padding: clamp(24px, 3.333vw, 48px);
+  overflow: hidden;
+  background: var(--card-bg);
+  color: var(--c-heading);
+}
+
+.deck-card__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.deck-card__icon {
+  flex: none;
+  width: clamp(48px, 4.444vw, 64px);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--mark);
+  opacity: .9;
+  transform: rotate(var(--r, 0deg));
+}
+
+.deck-card__title {
+  margin-top: clamp(20px, 2.222vw, 32px);
+  font-size: clamp(34px, 4.444vw, 64px);
+  line-height: 1;
+  letter-spacing: -.045em;
+  color: var(--c-heading);
+}
+
+.deck-card__tagline {
+  max-width: 560px;
+  margin-top: clamp(16px, 1.667vw, 24px);
+  font-size: clamp(16px, 1.389vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: var(--c-muted);
+}
+
+.deck-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.111vw, 16px);
+  margin: auto 0 0;
+  padding: 32px 0 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+
+.deck-card__list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.deck-card__list li::before {
+  content: "";
+  position: absolute;
+  top: calc(.75em - 3px);
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot, var(--mark));
+}
+
+.deck-card__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+  background: rgba(0, 0, 0, .12);
+}
+
+.deck-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.08;
+  translate: 0 calc((var(--q, .5) - .5) * -6%);
+}
+
+.deck-card__mark {
+  position: absolute;
+  right: clamp(-167px, -11.597vw, -90px);
+  bottom: clamp(-75px, -5.208vw, -40px);
+  z-index: -1;
+  width: clamp(220px, 25.972vw, 374px);
+  height: auto;
+  color: rgba(255, 255, 255, .32);
+  opacity: .9;
+  transform: rotate(calc(var(--r, 0deg) + var(--spin, 0deg)));
+}
+
+.deck-card--personal { --r: 90deg; }
+.deck-card--community { --r: -90deg; }
+.deck-card--business { --r: 180deg; }
+
+@media (min-width: 768px) and (min-height: 640px) {
+  .deck-stage {
+    --card-h: min(576px, calc(100svh - var(--nav-h) - 120px));
+    --peek: 18px;
+    --step: clamp(240px, 30svh, 320px);
+  }
+
+  .deck-pin {
+    position: sticky;
+    top: var(--pin-top, calc(var(--nav-h) + 24px));
+  }
+
+  .deck { height: calc(var(--card-h) + 3 * var(--peek)); }
+
+  .deck { display: grid; gap: 0; }
+
+  .deck-card {
+    --t: 0;
+    --d: 0;
+    grid-area: 1 / 1;
+    transform-origin: 50% 100%;
+    transform:
+      translateY(calc(var(--d) * var(--peek) - var(--t) * (100% + 48px)))
+      rotate(calc(var(--t) * -3deg))
+      scale(calc(1 - var(--d) * .035));
+    opacity: calc(1 - clamp(0, (var(--t) - .8) / .2, 1));
+    will-change: transform;
+  }
+
+  .deck-card__inner {
+    height: var(--card-h);
+    min-height: 0;
+    filter: brightness(calc(1 - min(var(--d), 3) * .18));
+  }
+}
+
+@media (max-width: 767.98px) {
+  .deck-card__inner { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .deck-card__media { order: -1; aspect-ratio: 16 / 10; min-height: 0; }
+  .deck-card__mark { right: -80px; bottom: -90px; width: 220px; opacity: .6; }
+}

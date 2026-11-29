@@ -1,0 +1,21 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/macros.njk" import memberCard %}
+{% block main %}
+<section class="section section--light members members--page" aria-labelledby="members-title">
+  <div class="section__inner">
+    <a class="back-link" href="/#czlonkowie"><img src="/assets/icons/arrow-small.svg" width="12" height="12" alt=""> Strona główna</a>
+    <header class="section-header">
+      <div class="section-header__heading">
+        <h1 class="h2" id="members-title">Członkowie JCI&nbsp;Wrocław</h1>
+      </div>
+      <p class="text-lead section-header__lead">Osoby, które prowadzą nasze projekty, organizują spotkania i&nbsp;wprowadzają nowych członków.</p>
+    </header>
+
+    <ul class="members__grid">
+      {% for member in members %}
+      <li class="member">{{ memberCard(member, 2, loop.index0 < 2) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+<header class="site-header{% if not page.isHome %} is-past-hero{% endif %}">
+  <nav class="nav" aria-label="Główna nawigacja">
+    <a class="nav__logo" href="{{ home }}#top" aria-label="JCI Wrocław, strona główna">
+      <img src="/assets/icons/logo-jci-wroclaw.svg" width="94" height="48" alt="JCI Wrocław">
+    </a>
+
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="sr-only">Menu</span>
+      <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <div class="nav__menu" id="menu">
+      <ul class="nav__links">
+        <li><a href="{{ home }}#o-jci">O JCI</a></li>
+        <li><a href="{{ home }}#obszary-rozwoju">Obszary rozwoju</a></li>
+        <li><a href="{{ home }}#wydarzenia">Wydarzenia</a></li>
+        <li><a href="{{ home }}#partnerzy">Partnerzy</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="{{ home }}#kontakt">Kontakt</a></li>
+      </ul>
+
+      <div class="nav__right">
+        <div class="lang" aria-label="Język strony">
+          <a class="lang__item is-active" href="{{ page.url }}" lang="pl" hreflang="pl" aria-current="true">PL</a>
+          <span class="lang__divider" aria-hidden="true"><img src="/assets/icons/lang-divider.svg" width="18" height="1" alt=""></span>
+          {% if site.enUrl %}<a class="lang__item" href="{{ site.enUrl }}" lang="en" hreflang="en">EN</a>{% else %}<span class="lang__item" lang="en" aria-disabled="true" title="Wersja angielska wkrótce">EN</span>{% endif %}
+        </div>
+        <a class="btn btn--outline btn--sm" href="{{ home }}#dolacz"><span class="btn__label">Dołącz do nas</span></a>
+      </div>
+    </div>
+  </nav>
+</header>

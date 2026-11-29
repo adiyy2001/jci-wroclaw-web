@@ -1,0 +1,67 @@
+.affil {
+  grid-area: affil;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 449px;
+  max-width: 100%;
+  padding: 28px 16px 16px;
+  border: 1px solid var(--c-line);
+  background: var(--c-bg);
+  text-decoration: none;
+  transition: border-color .25s var(--ease);
+}
+
+.affil__tab {
+  position: absolute;
+  top: -17px;
+  left: 16px;
+  display: flex;
+  align-items: flex-end;
+  padding: 6px 12px;
+  border: 1px solid var(--c-tab-line);
+  background: var(--c-bg);
+  transition: border-color .25s var(--ease);
+}
+
+.jci-mark {
+  position: relative;
+  flex: none;
+  width: 42.75px;
+  height: 18px;
+}
+
+.jci-mark img { position: absolute; }
+.jci-mark__letters { top: 2.92px; left: 0; }
+.jci-mark__shield { top: 0; left: 28.35px; }
+.jci-mark__tm { flex: none; }
+
+.affil__title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.12;
+  letter-spacing: -.03em;
+}
+
+.affil__title-end { white-space: nowrap; }
+
+.affil__arrow {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -1px;
+  transition: transform .3s var(--ease);
+}
+
+.affil__text {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: var(--c-muted);
+}
+
+@media (hover: hover) {
+  .affil:hover,
+  .affil:hover .affil__tab { border-color: rgba(255, 255, 255, .28); }
+  .affil:hover .affil__arrow { transform: translate(2px, -2px); }
+}

@@ -1,0 +1,19 @@
+{% macro memberCard(member, level = 3, eager = false) %}
+<div class="member__photo">
+  <img src="/assets/img/{{ member.photo }}" alt="{{ member.name }}" sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 70vw"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {% if member.linkedin %}<a class="member__link" href="{{ member.linkedin }}" target="_blank" rel="noopener" aria-label="{{ member.name }}, profil na LinkedInie"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3.6 5.9H1.3V14h2.3V5.9ZM2.45 2a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7ZM14.7 9.3c0-2.2-1.2-3.6-3.1-3.6-1 0-1.8.5-2.2 1.2V5.9H7.2V14h2.3V9.8c0-1.1.6-1.8 1.5-1.8s1.4.6 1.4 1.8V14h2.3V9.3Z"/></svg></a>{% endif %}
+</div>
+<h{{ level }} class="h6 member__name">{{ member.name }}</h{{ level }}>
+<p class="text-sm">{{ member.role | nbsp | safe }}</p>
+{% endmacro %}
+
+{% macro postCard(post, variant, level = 3, eager = false) %}
+<a class="post post--{{ variant }}" href="{{ post.url }}">
+  <div class="post__media"><img src="/assets/img/{{ post.image }}" alt="" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}><time class="date-tag" datetime="{{ post.date }}">{{ post.date | dateFull }} <img src="/assets/icons/arrow-small.svg" width="12" height="12" alt=""></time></div>
+  {% if variant == "row" %}<div>{% endif %}
+  <p class="text-sm post__meta">{{ post.category }}</p>
+  <h{{ level }} class="h5 post__title">{{ post.title | nbsp | safe }}</h{{ level }}>
+  <p class="text-sm post__excerpt">{{ post.description | nbsp | safe }}</p>
+  {% if variant == "row" %}</div>{% endif %}
+</a>
+{% endmacro %}

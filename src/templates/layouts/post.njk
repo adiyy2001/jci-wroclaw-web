@@ -1,0 +1,54 @@
+{% extends "layouts/base.njk" %}
+{% from "partials/macros.njk" import postCard %}
+{% block main %}
+<article>
+  <header class="section article-head" data-stack>
+    <div class="section__inner article-head__inner">
+      <a class="back-link" href="/blog/"><img src="/assets/icons/arrow-small.svg" width="12" height="12" alt=""> Wszystkie wpisy</a>
+      <p class="text-sm"><time datetime="{{ post.date }}">{{ post.date | dateFull }}</time> · {{ post.category }} · {{ post.readingTime }} min czytania</p>
+      <h1>{{ post.title | nbsp | safe }}</h1>
+      <p class="text-lead">{{ post.description | nbsp | safe }}</p>
+      <div class="article-cover">
+        <img src="/assets/img/{{ post.image }}" alt="{{ post.imageAlt }}" sizes="(min-width: 1024px) 60vw, 92vw" fetchpriority="high">
+      </div>
+    </div>
+  </header>
+
+  <div class="section section--light">
+    <div class="section__inner article__inner">
+      <dl class="article__meta">
+        <div><dt class="text-sm">Autor</dt><dd>{{ post.author }}</dd></div>
+        <div><dt class="text-sm">Data</dt><dd>{{ post.date | dateLong }}</dd></div>
+        <div><dt class="text-sm">Kategoria</dt><dd>{{ post.category }}</dd></div>
+        <div><dt class="text-sm">Udostępnij</dt><dd><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ post.url | absolute | urlencode }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/sharer/sharer.php?u={{ post.url | absolute | urlencode }}" target="_blank" rel="noopener">Facebook</a></dd></div>
+      </dl>
+
+      <div class="prose">
+        {{ post.html | safe }}
+        <p>
+          <a class="btn btn--primary" href="/#wydarzenia">
+            <span class="btn__label">Przyjdź na spotkanie</span>
+            <span class="btn__icon" aria-hidden="true"><img src="/assets/icons/btn-arrow.svg" width="48" height="48" alt=""></span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</article>
+
+{% if post.related.length %}
+<section class="section related" aria-labelledby="related-title">
+  <div class="section__inner">
+    <header class="blog__header">
+      <h2 id="related-title">Czytaj także</h2>
+      <a class="btn btn--outline" href="/blog/"><span class="btn__label">Wszystkie wpisy</span></a>
+    </header>
+    <div class="related__grid">
+      {% for item in post.related %}
+      {{ postCard(item, "card") }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,66 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <a href="#top" aria-label="JCI Wrocław, do góry strony">
+        <img src="/assets/icons/logo-jci-wroclaw.svg" width="94" height="48" alt="JCI Wrocław" loading="lazy">
+      </a>
+
+      <form class="newsletter" data-form data-endpoint="/api/newsletter" novalidate>
+        <h2 class="h5">Newsletter</h2>
+        <p>Terminy spotkań i&nbsp;najważniejsze informacje prosto na Twoją skrzynkę.</p>
+        <label class="hp" aria-hidden="true">Strona <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="newsletter__row">
+          <label class="field">
+            <span class="sr-only">Adres e-mail</span>
+            <input class="input" type="email" name="email" autocomplete="email" placeholder="Twój e-mail" required>
+          </label>
+          <button class="btn btn--primary" type="submit">
+            <span class="btn__label">Zapisz się</span>
+            <span class="btn__icon" aria-hidden="true"><img src="/assets/icons/btn-arrow.svg" width="48" height="48" alt=""></span>
+          </button>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>Akceptuję <a href="/polityka-prywatnosci/">zasady newslettera</a>.</span>
+        </label>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <nav class="footer__nav" aria-label="Stopka">
+      <div class="footer__col">
+        <h2 class="text-sm">Strona</h2>
+        <ul>
+          <li><a href="{{ home }}#obszary-rozwoju">Obszary rozwoju</a></li>
+          <li><a href="{{ home }}#wydarzenia">Wydarzenia</a></li>
+          <li><a href="{{ home }}#dolacz">Jak dołączyć</a></li>
+          <li><a href="{{ home }}#partnerzy">Partnerzy</a></li>
+          <li><a href="/czlonkowie/">Członkowie</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="text-sm">Społeczność</h2>
+        <ul>
+          {% if site.social.linkedin %}<li><a href="{{ site.social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+          {% if site.social.instagram %}<li><a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+          {% if site.social.facebook %}<li><a href="{{ site.social.facebook }}" target="_blank" rel="noopener">Facebook</a></li>{% endif %}
+          <li><a href="{{ site.parentOrganization.url }}" target="_blank" rel="noopener">JCI International</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="text-sm">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><a href="{{ home }}#kontakt">Formularz kontaktowy</a></li>
+          <li><a href="{{ home }}#wesprzyj">Wesprzyj nas</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="footer__bottom text-sm">
+    <p class="text-sm">© {{ build.year }} {{ site.legalName }}{% if site.krs %}, KRS {{ site.krs }}{% endif %}</p>
+    <a href="/polityka-prywatnosci/">Polityka prywatności</a>
+  </div>
+</footer>

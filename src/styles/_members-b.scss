@@ -1,0 +1,25 @@
+.members--b { border-top: 1px solid var(--c-line); }
+
+.members--b .member__photo { background: var(--c-tile); }
+.members--b .member__link { background: var(--c-bg); color: var(--c-white); }
+.members--b .members__track:focus-visible { outline-color: var(--c-white); }
+
+.members--b .carousel-btn {
+  border-color: rgba(255, 255, 255, .16);
+  color: var(--c-white);
+}
+
+.members--b .carousel-btn:focus-visible { outline-color: var(--c-white); }
+
+@media (hover: hover) {
+  .members--b .carousel-btn:not(:disabled):hover {
+    border-color: var(--c-white);
+    background: var(--c-white);
+    color: var(--c-bg);
+  }
+}
+
+.anim .members--b .members__track > .member {
+  opacity: calc(var(--q, 1) * 1.4 - .4);
+  transform: translateY(calc((1 - var(--q, 1)) * 56px));
+}

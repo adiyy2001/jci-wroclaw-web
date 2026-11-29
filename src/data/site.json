@@ -1,0 +1,33 @@
+{
+  "name": "JCI Wrocław",
+  "legalName": "Stowarzyszenie JCI Wrocław",
+  "tagline": "Grupa młodych liderów we Wrocławiu",
+  "description": "JCI Wrocław to społeczność młodych osób w wieku 18-40 lat, które uczą się prowadzić realne projekty, organizować wydarzenia i brać za nie odpowiedzialność.",
+  "locale": "pl_PL",
+  "lang": "pl",
+  "email": "adres@do-uzupelnienia.pl",
+  "meetupUrl": "",
+  "krs": "0000141350",
+  "nip": "8971579366",
+  "foundingDate": "2002-12-12",
+  "address": {
+    "streetAddress": "",
+    "postalCode": "",
+    "addressLocality": "Wrocław",
+    "addressCountry": "PL"
+  },
+  "social": {
+    "linkedin": "",
+    "instagram": "",
+    "facebook": "https://www.facebook.com/jci.wroclaw/"
+  },
+  "parentOrganization": {
+    "name": "Junior Chamber International",
+    "url": "https://jci.cc"
+  },
+  "donation": {
+    "recipient": "do uzupełnienia",
+    "account": "00000000000000000000000000",
+    "title": "Darowizna na cele statutowe"
+  }
+}
